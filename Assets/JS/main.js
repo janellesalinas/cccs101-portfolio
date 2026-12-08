@@ -234,11 +234,11 @@ if (brand) {
 
     var link = new URL(brand.href, window.location.href);
     var samePage = link.pathname.replace(/index\.html$/, "") === window.location.pathname.replace(/index\.html$/, "");
-    if (samePage && count < 5) {
+    if (samePage && count < 2) {
       e.preventDefault();
     }
 
-    if (count >= 5) {
+    if (count >= 2) {
       e.preventDefault();
       saveClicks(0);
       var off = !document.body.classList.contains("lights-out");
@@ -262,7 +262,7 @@ var pawnClicks = 0;
 if (pawn) {
   pawn.addEventListener("click", function () {
     pawnClicks = pawnClicks + 1;
-    if (pawnClicks === 5) {
+    if (pawnClicks === 2) {
       pawn.firstChild.textContent = "♛ ";
       say("Pawn promoted to queen.");
     }
