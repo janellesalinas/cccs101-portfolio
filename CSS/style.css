@@ -582,7 +582,7 @@ ul { list-style: none; }
   aspect-ratio: 1;
   margin: 0 auto 1.6rem;
   border: 10px solid #3b2a1a;
-  background: conic-gradient(#b58863 25%, #f0d9b5 0 50%, #b58863 0 75%, #f0d9b5 0) 0 0 / 25% 25%;
+  background: conic-gradient(#403c34 25%, #eeeed2 0 50%, #403c34 0 75%, #eeeed2 0) 0 0 / 25% 25%;
   box-shadow: 0 30px 40px -10px #000;
   transform: perspective(800px) rotateX(20deg);
   transition: transform 0.6s ease;
@@ -783,8 +783,6 @@ tbody th { background: #17120d; }
 .contact-form input:focus, .contact-form textarea:focus { background: #1a140e; border-color: var(--gold-soft); }
 .contact-form button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
 
-.p1 { left: 50%; top: 0; } .p2 { left: 25%; top: 12.5%; } .p3 { left: 62.5%; top: 37.5%; }
-.p4 { left: 37.5%; top: 62.5%; } .p5 { left: 75%; top: 75%; } .p6 { left: 50%; top: 87.5%; }
 
 @media (max-width: 760px) {
   .navlink { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
@@ -831,3 +829,28 @@ tbody th { background: #17120d; }
 #viewer-list button { width: 100%; padding: 0.4rem 0; text-align: left; font: inherit; color: var(--muted); background: none; border: 0; cursor: pointer; }
 #viewer-list button:hover { color: var(--gold-soft); }
 #viewer-list button.chosen { color: var(--gold-soft); font-weight: 600; }
+
+.f-h { left: 0.0%; }
+.f-g { left: 12.5%; }
+.f-f { left: 25.0%; }
+.f-e { left: 37.5%; }
+.f-d { left: 50.0%; }
+.f-c { left: 62.5%; }
+.f-b { left: 75.0%; }
+.f-a { left: 87.5%; }
+.r1 { top: 0.0%; }
+.r2 { top: 12.5%; }
+.r3 { top: 25.0%; }
+.r4 { top: 37.5%; }
+.r5 { top: 50.0%; }
+.r6 { top: 62.5%; }
+.r7 { top: 75.0%; }
+.r8 { top: 87.5%; }
+.mark { position: absolute; width: 12.5%; height: 12.5%; }
+.mark.from { background: rgba(92, 92, 91, 0.85); }
+.mark.to { background: rgba(33, 33, 33, 0.9); }
+.brilliant { position: absolute; z-index: 3; width: 12.5%; height: 12.5%; pointer-events: none; }
+.brilliant span { position: absolute; top: -22%; right: -22%; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; font: 700 0.8rem/1 var(--sans); color: #fff; background: #222222; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); }
+.js .game:not(.in) .brilliant span { transform: scale(0); }
+.game.in .brilliant span { animation: badgePop 0.6s 0.6s both; }
+@keyframes badgePop { 0% { transform: scale(0); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
