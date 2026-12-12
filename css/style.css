@@ -871,3 +871,59 @@ section[id] { scroll-margin-top: 90px; }
 
 /* reading-room items that are not published yet */
 .books .soon { display: block; padding: 0.7rem 1rem; color: var(--muted); }
+
+/* =====================================================================
+   RESPONSIVE SAFETY NET (kept last on purpose)
+   Goal: nothing is wider than the screen, from 280 px phones up to
+   large monitors. Wide things (tables, code) scroll inside their own box.
+   ===================================================================== */
+
+/* 1. Stop phones from inflating text; let long words and links wrap */
+html { -webkit-text-size-adjust: 100%; }
+.room h1, .room h2, .room h3, .room p, .room li, .room dt, .room dd,
+.room a, .room figcaption, .aside-box a, .footer p { overflow-wrap: break-word; }
+
+/* 2. Images and other media can never be wider than their box */
+img, svg, video, iframe { max-width: 100%; }
+img, video { height: auto; }
+
+/* 3. Grid and flex children may shrink, so they never push the page wider */
+.gallery > *, .duo > *, .creds > *, .pedestals > *, .about-grid > *,
+.with-aside > *, .col > *, .hero-inner { min-width: 0; }
+
+/* 4. Grid columns are never wider than their container */
+.gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.duo { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.creds { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.pedestals { grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); }
+
+/* 5. Wide content scrolls inside its own box instead of stretching the page */
+pre, .table-wrap { max-width: 100%; overflow-x: auto; }
+.table-wrap table { min-width: 34rem; }
+
+/* 6. Tablets and phones */
+@media (max-width: 760px) {
+  .wide .plaque { padding: 1.4rem; }
+}
+
+/* 7. Small phones (480 px and below) */
+@media (max-width: 480px) {
+  .room { padding: 3.5rem 1rem; }
+  .hero { padding: 4rem 1rem 3rem; }
+  .wide .plaque, .plaque.big, .reading, .game, .aside-box { padding: 1.1rem; }
+  .plaque.big h2, .plaque.big h3 { font-size: 1.7rem; }
+  .reading h3, .game h3 { font-size: 1.6rem; }
+  .cred-t { font-size: 1.3rem; }
+  dialog#viewer { padding: 1rem; }
+  #viewer h2 { font-size: 1.5rem; }
+  .timeline { padding-left: 1.4rem; }
+}
+
+/* 8. Very small phones (360 px and below, down to 280 px) */
+@media (max-width: 360px) {
+  .header { gap: 0.5rem; padding: 0.7rem 1rem; }
+  .brand { font-size: 1.05rem; letter-spacing: 0.08em; }
+  .cards { gap: 0.75rem; }
+  .playing-card { width: 26vw; }
+  .hero h1 { font-size: 2.3rem; }
+}
