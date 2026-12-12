@@ -44,5 +44,7 @@ This portfolio is not the final picture of what I can do, but a glimpse of who I
 
 **Built with curiosity, shaped by creativity, and driven by the endless possibilities of technology.**
 
+<p align="center">
   <em>Thanks for stopping by!</em>
+  <img src="assets/white-cat-waving.gif" width="25" height="25" alt="Waving">
 </p>
