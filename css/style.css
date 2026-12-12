@@ -766,7 +766,7 @@ tbody th { background: #17120d; }
 
 @media (max-width: 760px) {
   .navlink { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
-  .with-aside { flex-direction: column; gap: 2.5rem; }
+  .with-aside { flex-direction: column; align-items: stretch; gap: 2.5rem; }
   .aside-box { flex: none; width: 100%; }
   .facts { grid-template-columns: 1fr; }
   .plaque.big { padding: 1.4rem; }
