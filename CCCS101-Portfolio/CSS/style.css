@@ -467,9 +467,6 @@ ul { list-style: none; }
 .art img { width: 100%; height: 100%; object-fit: cover; }
 .frame.tall .art { aspect-ratio: 3 / 4; }
 .a0 { background: linear-gradient(160deg, #3a2a1a, var(--bronze)); font-family: var(--serif); font-weight: 700; font-size: 5rem; }
-.a1 { background: linear-gradient(135deg, #1f3a5f, #6b3fa0); }
-.a2 { background: linear-gradient(135deg, #5f1f2a, #c76b3f); }
-.a3 { background: linear-gradient(135deg, #1f5f4a, #3f8fc7); }
 
 .plaque {
   position: relative;
@@ -488,15 +485,6 @@ ul { list-style: none; }
 .plaque a { display: inline-block; margin-top: 0.7rem; font-weight: 600; text-decoration: none; color: var(--gold-soft); }
 .plaque a:hover { text-decoration: underline; }
 .exhibit-no { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
-
-.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
-.tags li {
-  padding: 0.1rem 0.6rem;
-  font-size: 0.72rem;
-  border: 1px solid rgba(var(--gold-rgb), 0.45);
-  border-radius: 999px;
-  color: var(--cream);
-}
 
 .gallery {
   display: grid;
@@ -602,9 +590,6 @@ ul { list-style: none; }
 .piece.w { color: #fff; text-shadow: 0 0 3px #000, 0 2px 4px rgba(0, 0, 0, 0.7); }
 .piece:hover { transform: translateY(-8px) scale(1.25); }
 
-.exit { text-align: center; }
-.exit h2 { margin-bottom: 3rem; }
-
 .footer { text-align: center; font-size: 0.8rem; color: var(--muted); }
 .footer p { padding: 2rem 1rem 1.5rem; }
 .floor { position: relative; height: 130px; overflow: hidden; perspective: 260px; }
@@ -676,7 +661,7 @@ ul { list-style: none; }
 .mona {
   position: absolute; inset: 0; cursor: none; touch-action: none;
   background: linear-gradient(160deg, #4b3b1e, #1f2a1c) center / cover;
-  background-image: url("../assets/images/mona-lisa.jpg"), linear-gradient(160deg, #4b3b1e, #1f2a1c);
+  background-image: url(Assets/Images/mona-lisa.jpg), linear-gradient(160deg, #4b3b1e, #1f2a1c);
   background-size: cover; background-position: 50% 30%;
   --mask: radial-gradient(circle 62px at var(--mx, -300px) var(--my, -300px), #000 35%, transparent 100%),
           radial-gradient(circle 40px at var(--tx, -300px) var(--ty, -300px), rgba(0,0,0,.7), transparent 100%);
@@ -696,10 +681,6 @@ ul { list-style: none; }
 
 .wip { display: block; margin-top: .5rem; font-size: .75rem; color: var(--gold-soft); font-style: italic; }
 
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 3rem; }
-.skills h3 { font-family: var(--serif); font-size: 1.6rem; color: var(--gold-soft); padding-bottom: .5rem; margin-bottom: .8rem; border-bottom: 1px solid rgba(var(--gold-rgb), .35); }
-.skills li { padding: .35rem 0; color: var(--cream); }
-
 .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }
 .cred { font: inherit; color: inherit; text-align: left; cursor: pointer; background: none; border: 0; }
 .cred .thumb { display: block; aspect-ratio: 4 / 3; margin-bottom: 1rem; overflow: hidden; border: 8px solid var(--gold-soft); border-image: linear-gradient(135deg, var(--gold-soft), var(--bronze) 50%, var(--gold-light)) 1; background: linear-gradient(135deg, #2c231b, #5a4524); box-shadow: 0 20px 30px -10px #000; }
@@ -713,14 +694,13 @@ dialog#viewer { margin: auto; width: min(680px, 92vw); padding: 1.5rem; color: v
 dialog#viewer::backdrop { background: rgba(0,0,0,.8); }
 #viewer .viewer-img { aspect-ratio: 4 / 3; margin-bottom: 1rem; background: linear-gradient(135deg, #2c231b, #5a4524); }
 #viewer img { width: 100%; height: 100%; object-fit: contain; }
-#viewer h3 { font-family: var(--serif); font-size: 1.9rem; color: var(--gold-soft); }
+#viewer h2 { font-family: var(--serif); font-size: 1.9rem; color: var(--gold-soft); }
 #viewer p { color: var(--muted); }
 #viewer .close { position: absolute; top: .4rem; right: .7rem; font-size: 1.8rem; line-height: 1; color: var(--cream); background: none; border: 0; cursor: pointer; z-index: 2; }
 
 
 .toast { position: fixed; left: 50%; bottom: 2rem; z-index: 300; max-width: 90vw; padding: .8rem 1.3rem; transform: translate(-50%, 30px); opacity: 0; color: var(--cream); background: #000; border: 1px solid var(--gold); border-radius: 6px; pointer-events: none; transition: opacity .4s, transform .4s; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
-.rain { position: fixed; top: -3rem; z-index: 250; color: var(--gold-soft); pointer-events: none; animation: fall linear forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
 .shake { animation: shake .5s; }
 @keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
