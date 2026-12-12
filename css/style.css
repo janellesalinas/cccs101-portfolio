@@ -488,7 +488,7 @@ ul { list-style: none; }
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 3.5rem;
 }
 .gallery:hover .exhibit { filter: brightness(0.4); }
@@ -507,7 +507,7 @@ ul { list-style: none; }
 
 .pedestals {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
   gap: 2.5rem 1.5rem;
   align-items: end;
 }
@@ -546,7 +546,7 @@ ul { list-style: none; }
 
 .duo {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 3rem;
 }
 .reading, .game {
@@ -681,7 +681,7 @@ ul { list-style: none; }
 
 .wip { display: block; margin-top: .5rem; font-size: .75rem; color: var(--gold-soft); font-style: italic; }
 
-.creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }
+.creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 2.5rem; }
 .cred { font: inherit; color: inherit; text-align: left; cursor: pointer; background: none; border: 0; }
 .cred .thumb { display: block; aspect-ratio: 4 / 3; margin-bottom: 1rem; overflow: hidden; border: 8px solid var(--gold-soft); border-image: linear-gradient(135deg, var(--gold-soft), var(--bronze) 50%, var(--gold-light)) 1; background: linear-gradient(135deg, #2c231b, #5a4524); box-shadow: 0 20px 30px -10px #000; }
 .cred img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
@@ -728,7 +728,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .block { margin-top: 4.5rem; }
 .with-aside { display: flex; gap: 3rem; align-items: flex-start; }
 .with-aside > section, .with-aside > .col, .col { flex: 1 1 0; min-width: 0; }
-.aside-box { flex: 0 0 280px; padding: 1.4rem; background: linear-gradient(160deg, #211a14, #120e0b); border: 1px solid rgba(var(--gold-rgb), 0.3); }
+.aside-box { flex: 0 0 280px; min-width: 0; padding: 1.4rem; background: linear-gradient(160deg, #211a14, #120e0b); border: 1px solid rgba(var(--gold-rgb), 0.3); }
 .aside-box h2 { font-family: var(--serif); font-size: 1.5rem; margin: 0 0 0.6rem; color: var(--gold-soft); }
 .aside-box li { padding: 0.25rem 0; }
 .aside-box a { color: var(--gold-soft); }
@@ -745,10 +745,10 @@ figcaption { margin-top: 0.8rem; font-size: 0.85rem; font-style: italic; color: 
 pre { overflow-x: auto; padding: 1rem; background: #0b0907; border: 1px solid rgba(var(--gold-rgb), 0.3); border-radius: var(--radius); }
 code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; color: var(--cream); }
 .codefig { padding: 14px; background: #1a1510; border: 1px solid rgba(var(--gold-rgb), 0.3); }
-.table-wrap { overflow-x: auto; margin-top: 1.2rem; }
+.table-wrap { margin-top: 1.2rem; }
 table { width: 100%; border-collapse: collapse; }
 caption { padding-bottom: 0.6rem; text-align: left; font-family: var(--serif); font-size: 1.2rem; color: var(--gold-soft); }
-th, td { padding: 0.7rem 0.9rem; text-align: left; border: 1px solid rgba(var(--gold-rgb), 0.35); }
+th, td { padding: 0.7rem 0.9rem; text-align: left; vertical-align: top; border: 1px solid rgba(var(--gold-rgb), 0.35); }
 thead th { background: #211a14; }
 tbody th { background: #17120d; }
 .reflection { padding: 1.6rem; margin-bottom: 1.5rem; background: linear-gradient(160deg, #211a14, #120e0b); border-left: 4px solid var(--gold); }
@@ -871,3 +871,84 @@ section[id] { scroll-margin-top: 90px; }
 
 /* reading-room items that are not published yet */
 .books .soon { display: block; padding: 0.7rem 1rem; color: var(--muted); }
+
+
+/* =========================================================
+   Small-screen fit (down to 320px): no sideways scrolling
+   Keep this block LAST so it overrides the rules above.
+   ========================================================= */
+
+/* Long words and URLs wrap instead of widening the page */
+.room p,
+.room li,
+.room h1,
+.room h2,
+.room h3,
+.aside-box,
+.aside-box a {
+  overflow-wrap: anywhere;
+}
+
+img, svg, video { max-width: 100%; }
+
+@media (max-width: 760px) {
+
+  /* Stacked layout: columns fill the width, sidebar uses auto height
+     (the 1024px rule's flex-basis was making it 240px tall) */
+  .with-aside { align-items: stretch; }
+  .col { flex: 0 0 auto; width: 100%; }
+  .aside-box { flex: none; width: 100%; }
+
+  .plaque.big { padding: 1.2rem; }
+  .plaque.big h3 { font-size: 1.8rem; }
+
+  /* Table becomes stacked cards */
+  table, caption, tbody, tr, th, td { display: block; width: 100%; }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  tbody tr {
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(var(--gold-rgb), 0.35);
+    background: #17120d;
+  }
+
+  tbody th {
+    border: 0;
+    border-bottom: 1px solid rgba(var(--gold-rgb), 0.35);
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--gold-soft);
+  }
+
+  td {
+    border: 0;
+    border-bottom: 1px solid rgba(var(--gold-rgb), 0.2);
+  }
+  td:last-child { border-bottom: 0; }
+
+  td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+}
+
+@media (max-width: 360px) {
+  .room { padding: 3rem 1rem; }
+  .header { padding: 0.7rem 1rem; }
+  .navlink { padding: 0.25rem 0.5rem; font-size: 0.75rem; }
+  .aside-box { padding: 1.1rem; }
+  .reading, .game { padding: 1.2rem; }
+}
