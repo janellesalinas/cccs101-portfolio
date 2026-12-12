@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Janelle's E-portfolio</title>
   <meta name="description" content="Contact form and links.">
-  <link rel="icon" type="image/png" href="Assets/Images/mylogo.png">
+  <link rel="icon" type="image/png" href="assets/images/mylogo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="">
   <a class="skip-link" href="#main-content">Skip to Main Content</a>
@@ -32,7 +32,7 @@
             <input type="hidden" name="_subject" value="New message from your e-portfolio">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="false">
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p><label for="name">Name</label><input type="text" id="name" name="name" required></p>
             <p><label for="email">Email Address</label><input type="email" id="email" name="email" required></p>
             <p><label for="message-text">Message</label><textarea id="message-text" name="message" rows="6" required></textarea></p>
@@ -43,7 +43,7 @@
         <aside class="aside-box" aria-labelledby="other-title">
           <h2 id="other-title">Other ways to reach me</h2>
           <ul>
-            <li><a href="jasalinas@my.cspc.edu.ph">Email me at <b>jasalinas@my.cspc.edu.ph</b></a></li>
+            <li><a href="mailto:jasalinas@my.cspc.edu.ph">Email me at jasalinas@my.cspc.edu.ph</a></li>
             <li><a href="https://github.com/janellesalinas" target="_blank" rel="noopener noreferrer">See my code on GitHub</a></li>
           </ul>
         </aside>
@@ -80,7 +80,7 @@
     <canvas id="dust" aria-hidden="true"></canvas>
     <div class="vignette" aria-hidden="true"></div>
   </div>
-  <script src="Assets/JS/main.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
   <script>
     (function () {
       var form = document.getElementById('contact-form');

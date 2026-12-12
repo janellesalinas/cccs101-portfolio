@@ -661,7 +661,7 @@ ul { list-style: none; }
 .mona {
   position: absolute; inset: 0; cursor: none; touch-action: none;
   background: linear-gradient(160deg, #4b3b1e, #1f2a1c) center / cover;
-  background-image: url(Assets/Images/mona-lisa.jpg), linear-gradient(160deg, #4b3b1e, #1f2a1c);
+  background-image: url("../assets/images/mona-lisa.jpg"), linear-gradient(160deg, #4b3b1e, #1f2a1c);
   background-size: cover; background-position: 50% 30%;
   --mask: radial-gradient(circle 62px at var(--mx, -300px) var(--my, -300px), #000 35%, transparent 100%),
           radial-gradient(circle 40px at var(--tx, -300px) var(--ty, -300px), rgba(0,0,0,.7), transparent 100%);
@@ -776,6 +776,7 @@ tbody th { background: #17120d; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
   .playing-card:hover .inner, .exhibit:hover .frame, .pedestal:hover .relic, .reading:hover, .game:hover, .btn:hover, .tip:hover, .piece:hover, .books li:hover, .cred:hover img, .js .reveal { transform: none; }
+  .btn:focus-visible, .tip:focus-visible, .cred:focus-visible img, .secret:hover, .secret:focus-visible { transform: none; }
   .hero.near::before, .hero.near h1 { animation: none; }
   #dust { display: none; }
 }
@@ -861,3 +862,12 @@ tbody th { background: #17120d; }
   padding-bottom: 0.5rem;
   border-bottom: 1px solid rgba(var(--gold-rgb), 0.35);
 }
+
+/* honeypot field for the contact form (hidden from people, left for bots) */
+.hp { display: none; }
+
+/* jump links (e.g. domains.html#emerging-tech) stop below the sticky header */
+section[id] { scroll-margin-top: 90px; }
+
+/* reading-room items that are not published yet */
+.books .soon { display: block; padding: 0.7rem 1rem; color: var(--muted); }

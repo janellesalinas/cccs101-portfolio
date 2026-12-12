@@ -267,6 +267,12 @@ if (pawn) {
       say("Pawn promoted to queen.");
     }
   });
+  pawn.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      pawn.click();
+    }
+  });
 }
 
 if (new Date().getHours() < 5) {
