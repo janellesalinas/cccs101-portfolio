@@ -861,3 +861,23 @@ tbody th { background: #17120d; }
 .gallery > .exhibit > .plaque:only-child .btn { margin-top: auto; }
 .plaque a.btn, .plaque a.btn:hover, .plaque a.btn:focus-visible { color: #000; text-decoration: none; }
 .gallery:has(> .exhibit > .plaque:only-child) { grid-auto-rows: 1fr; }
+
+/* ---- Heading styles: page title (h1) vs section titles (h2) ---- */
+.room h1 {
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  letter-spacing: 0.01em;
+  color: var(--gold-soft);
+  margin: 0.4rem 0 3rem;
+  padding-bottom: 1rem;
+  background: linear-gradient(90deg, var(--gold), transparent) left bottom / min(220px, 60%) 2px no-repeat;
+}
+.room > h2, .room section > h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  color: var(--cream);
+  margin: 0.4rem 0 1.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(var(--gold-rgb), 0.35);
+}
