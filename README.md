@@ -9,9 +9,9 @@
 
 **GitHub repository:** https://github.com/janellesalinas/cccs101-portfolio
 
-**Live site:** https://janellesalinas/cccs101-portfolio/
+**Live site:** https://janellesalinas.github.io/cccs101-portfolio/index.html
 
-**Vide Demo:**
+**Vide Demo:** https://youtu.be/FGyHlgWgGUA
 
 
 ## Pages
