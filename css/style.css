@@ -835,7 +835,7 @@ tbody th { background: #17120d; }
 .js .game:not(.in) .brilliant span { transform: scale(0); }
 .game.in .brilliant span { animation: badgePop 0.6s 0.6s both; }
 @keyframes badgePop { 0% { transform: scale(0); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
-/* ---- Home page cards: equal size + readable buttons ---- */
+
 .gallery > .exhibit:has(> .plaque:only-child) { display: flex; }
 .gallery > .exhibit > .plaque:only-child { flex: 1 1 auto; width: 100%; max-width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
 .gallery > .exhibit > .plaque:only-child p { margin-bottom: 1rem; }
@@ -843,7 +843,6 @@ tbody th { background: #17120d; }
 .plaque a.btn, .plaque a.btn:hover, .plaque a.btn:focus-visible { color: #000; text-decoration: none; }
 .gallery:has(> .exhibit > .plaque:only-child) { grid-auto-rows: 1fr; }
 
-/* ---- Heading styles: page title (h1) vs section titles (h2) ---- */
 .room h1 {
   font-style: italic;
   font-weight: 500;
@@ -863,13 +862,10 @@ tbody th { background: #17120d; }
   border-bottom: 1px solid rgba(var(--gold-rgb), 0.35);
 }
 
-/* honeypot field for the contact form (hidden from people, left for bots) */
 .hp { display: none; }
 
-/* jump links (e.g. domains.html#emerging-tech) stop below the sticky header */
 section[id] { scroll-margin-top: 90px; }
 
-/* reading-room items that are not published yet */
 .books .soon { display: block; padding: 0.7rem 1rem; color: var(--muted); }
 
 .room p,
@@ -893,7 +889,6 @@ img, svg, video { max-width: 100%; }
   .plaque.big { padding: 1.2rem; }
   .plaque.big h3 { font-size: 1.8rem; }
 
-  /* Table becomes stacked cards */
   table, caption, tbody, tr, th, td { display: block; width: 100%; }
 
   thead {
