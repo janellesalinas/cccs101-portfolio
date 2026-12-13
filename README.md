@@ -11,7 +11,6 @@
 
 **Live site:** https://janellesalinas.github.io/cccs101-portfolio/index.html
 
-**Vide Demo:** https://youtu.be/FGyHlgWgGUA
 
 
 ## Pages
