@@ -872,13 +872,6 @@ section[id] { scroll-margin-top: 90px; }
 /* reading-room items that are not published yet */
 .books .soon { display: block; padding: 0.7rem 1rem; color: var(--muted); }
 
-
-/* =========================================================
-   Small-screen fit (down to 320px): no sideways scrolling
-   Keep this block LAST so it overrides the rules above.
-   ========================================================= */
-
-/* Long words and URLs wrap instead of widening the page */
 .room p,
 .room li,
 .room h1,
@@ -893,8 +886,6 @@ img, svg, video { max-width: 100%; }
 
 @media (max-width: 760px) {
 
-  /* Stacked layout: columns fill the width, sidebar uses auto height
-     (the 1024px rule's flex-basis was making it 240px tall) */
   .with-aside { align-items: stretch; }
   .col { flex: 0 0 auto; width: 100%; }
   .aside-box { flex: none; width: 100%; }
